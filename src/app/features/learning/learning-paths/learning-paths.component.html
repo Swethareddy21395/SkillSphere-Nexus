@@ -1,0 +1,55 @@
+<div class="page-container">
+  <div class="page-header">
+    <div>
+      <h1>Learning Paths</h1>
+      <p class="page-subtitle">Curated roadmaps guiding employees toward career-track mastery</p>
+    </div>
+  </div>
+
+  <div class="paths-list">
+    <div class="ss-card ss-card--hover path-card fade-in" *ngFor="let path of paths()">
+      <div class="path-icon">
+        <mat-icon>{{ path.icon }}</mat-icon>
+      </div>
+
+      <div class="path-body">
+        <div class="path-header">
+          <h3>{{ path.title }}</h3>
+          <span class="ss-badge" [ngClass]="statusBadgeClass(path.status)">{{ path.status }}</span>
+        </div>
+        <p class="path-desc">{{ path.description }}</p>
+
+        <div class="path-courses">
+          <span
+            class="course-chip"
+            [class.done]="c.completed"
+            *ngFor="let c of path.courses"
+          >
+            <mat-icon *ngIf="c.completed">check_circle</mat-icon>
+            <mat-icon *ngIf="!c.completed">radio_button_unchecked</mat-icon>
+            {{ c.name }}
+          </span>
+        </div>
+
+        <div class="path-progress">
+          <mat-progress-bar mode="determinate" [value]="path.progress"></mat-progress-bar>
+          <span class="progress-pct">{{ path.progress }}%</span>
+        </div>
+
+        <div class="path-footer">
+          <span class="path-meta"><mat-icon>groups</mat-icon>{{ path.enrolledCount }} enrolled</span>
+          <span class="path-meta"><mat-icon>schedule</mat-icon>{{ path.estimatedDuration }}</span>
+        </div>
+      </div>
+
+      <div class="path-action">
+        <button mat-raised-button class="ss-btn-primary" *ngIf="path.status !== 'Completed'">
+          <mat-icon>play_circle</mat-icon> Continue
+        </button>
+        <button mat-stroked-button *ngIf="path.status === 'Completed'">
+          <mat-icon>workspace_premium</mat-icon> View Certificate
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

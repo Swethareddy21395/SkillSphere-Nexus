@@ -1,0 +1,46 @@
+<div class="page-container">
+  <div class="page-header">
+    <div>
+      <h1>Course Completion</h1>
+      <p class="page-subtitle">{{ filtered().length }} completions · certificates issued and scores recorded</p>
+    </div>
+    <div class="search-field">
+      <mat-icon>search</mat-icon>
+      <input
+        type="text"
+        placeholder="Search courses..."
+        [ngModel]="searchTerm()"
+        (ngModelChange)="searchTerm.set($event)"
+      />
+    </div>
+  </div>
+
+  <div class="completion-grid">
+    <div class="ss-card ss-card--hover completion-card fade-in" *ngFor="let r of filtered()">
+      <img [src]="r.thumbnail" [alt]="r.courseName" class="completion-thumb" />
+      <div class="completion-body">
+        <p class="completion-course">{{ r.courseName }}</p>
+        <p class="completion-employee"><mat-icon>person</mat-icon>{{ r.employeeName }} · {{ r.department }}</p>
+
+        <div class="completion-meta">
+          <span class="ss-badge" [ngClass]="scoreClass(r.score)">Score {{ r.score }}%</span>
+          <span class="completion-date"><mat-icon>event_available</mat-icon>{{ r.completedDate }}</span>
+        </div>
+
+        <div class="certificate-id">
+          <mat-icon>verified</mat-icon> {{ r.certificateId }}
+        </div>
+      </div>
+
+      <div class="completion-actions">
+        <button mat-stroked-button><mat-icon>visibility</mat-icon> View Certificate</button>
+        <button mat-icon-button matTooltip="Download"><mat-icon>download</mat-icon></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="empty-state ss-card" *ngIf="!filtered().length">
+    <mat-icon>emoji_events</mat-icon>
+    <h3>No completions found</h3>
+  </div>
+</div>

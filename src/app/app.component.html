@@ -1,0 +1,14 @@
+<ng-container *ngIf="isAuthenticated(); else loginShell">
+  <app-sidebar></app-sidebar>
+
+  <div class="app-shell" [class.collapsed]="layout.sidebarCollapsed()">
+    <app-navbar></app-navbar>
+    <main class="app-content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</ng-container>
+
+<ng-template #loginShell>
+  <router-outlet></router-outlet>
+</ng-template>

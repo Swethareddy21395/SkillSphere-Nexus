@@ -1,0 +1,49 @@
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  padding: 14px 16px;
+  margin-bottom: 22px;
+}
+.search-field {
+  flex: 2; min-width: 220px;
+  display: flex; align-items: center; gap: 8px;
+  background: #F4F5F9; border-radius: 10px; padding: 9px 14px;
+  mat-icon { color: var(--text-muted); font-size: 20px; width: 20px; height: 20px; }
+  input { border: none; outline: none; background: transparent; flex: 1; font-size: 13.5px; }
+}
+.filter-field { width: 190px; }
+
+.table-card { padding: 6px 0 0; overflow: hidden; }
+.ss-table { width: 100%; border-collapse: collapse; }
+.ss-table th {
+  text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .04em;
+  color: var(--text-muted); padding: 14px 20px; cursor: pointer; white-space: nowrap;
+  mat-icon { font-size: 14px; width: 14px; height: 14px; vertical-align: middle; opacity: .5; }
+}
+.ss-table td { padding: 14px 20px; font-size: 13.5px; border-top: 1px solid var(--border-color); }
+.ss-table tbody tr:hover { background: #FAFAFC; }
+
+.employee-cell { display: flex; align-items: center; gap: 10px; }
+.avatar-initials {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--accent-soft); color: var(--accent);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11.5px; font-weight: 700; flex-shrink: 0;
+}
+.course-cell { max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.progress-cell {
+  display: flex; align-items: center; gap: 10px; min-width: 140px;
+  mat-progress-bar { flex: 1; height: 6px; border-radius: 4px; }
+  span { font-size: 12px; font-weight: 600; color: var(--text-secondary); width: 34px; }
+}
+
+.enrollment-cards { display: flex; flex-direction: column; gap: 14px; }
+.enrollment-card { padding: 16px; }
+.card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.emp-name { font-size: 13.5px; font-weight: 700; }
+.emp-dept { font-size: 11.5px; color: var(--text-muted); }
+.mobile-course { font-size: 13px; color: var(--text-secondary); margin-bottom: 10px; }
+.card-footer { margin-top: 10px; font-size: 12px; color: var(--text-muted); }

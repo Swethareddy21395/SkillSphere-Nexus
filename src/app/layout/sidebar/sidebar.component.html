@@ -1,0 +1,65 @@
+<aside
+  class="sidebar"
+  [class.collapsed]="layout.sidebarCollapsed()"
+  [class.mobile-open]="layout.mobileSidebarOpen()"
+>
+  <div class="sidebar-brand">
+    <div class="brand-mark">
+      <mat-icon>hub</mat-icon>
+    </div>
+    <div class="brand-text" *ngIf="!layout.sidebarCollapsed()">
+      <span class="brand-name">SkillSphere</span>
+      <span class="brand-sub">Nexus LMS</span>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a
+      *ngFor="let item of mainNav"
+      [routerLink]="item.route"
+      routerLinkActive="active"
+      class="nav-item"
+      [matTooltip]="layout.sidebarCollapsed() ? item.label : ''"
+      matTooltipPosition="right"
+      (click)="layout.closeMobileSidebar()"
+    >
+      <mat-icon>{{ item.icon }}</mat-icon>
+      <span class="nav-label" *ngIf="!layout.sidebarCollapsed()">{{ item.label }}</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-divider"></div>
+
+  <nav class="sidebar-nav sidebar-nav--bottom">
+    <ng-container *ngFor="let item of bottomNav">
+      <a
+        *ngIf="item.label !== 'Logout'; else logoutItem"
+        [routerLink]="item.route"
+        class="nav-item"
+        [matTooltip]="layout.sidebarCollapsed() ? item.label : ''"
+        matTooltipPosition="right"
+        (click)="layout.closeMobileSidebar()"
+      >
+        <mat-icon>{{ item.icon }}</mat-icon>
+        <span class="nav-label" *ngIf="!layout.sidebarCollapsed()">{{ item.label }}</span>
+      </a>
+
+      <ng-template #logoutItem>
+        <button type="button" class="nav-item nav-item--button" (click)="logout(); layout.closeMobileSidebar()">
+          <mat-icon>{{ item.icon }}</mat-icon>
+          <span class="nav-label" *ngIf="!layout.sidebarCollapsed()">{{ item.label }}</span>
+        </button>
+      </ng-template>
+    </ng-container>
+  </nav>
+
+  <button class="collapse-toggle hide-mobile" (click)="layout.toggleSidebar()" aria-label="Toggle sidebar">
+    <mat-icon>{{ layout.sidebarCollapsed() ? 'chevron_right' : 'chevron_left' }}</mat-icon>
+  </button>
+</aside>
+
+<div
+  class="sidebar-scrim show-mobile"
+  *ngIf="layout.mobileSidebarOpen()"
+  (click)="layout.closeMobileSidebar()"
+></div>

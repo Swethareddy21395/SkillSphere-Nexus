@@ -1,0 +1,98 @@
+<div class="page-container">
+  <div class="page-header">
+    <div>
+      <h1>Learning Dashboard</h1>
+      <p class="page-subtitle">Enterprise-wide learning analytics and program health, updated in real time.</p>
+    </div>
+  </div>
+
+  <div class="stats-grid">
+    <app-stat-card
+      *ngFor="let s of data().stats"
+      [label]="s.label"
+      [value]="s.value"
+      [icon]="s.icon"
+      [trend]="s.trend"
+      [trendLabel]="s.trendLabel"
+      [accent]="s.accent"
+    ></app-stat-card>
+  </div>
+
+  <div class="charts-grid">
+    <div class="ss-card chart-card slide-in-up">
+      <div class="chart-card-header">
+        <div>
+          <h3>Completion Trend</h3>
+          <p>Course completion rate over the last 6 months</p>
+        </div>
+        <span class="ss-badge ss-badge--success">+13% YTD</span>
+      </div>
+      <div class="chart-body chart-body--line">
+        <app-line-chart [data]="data().completionTrend" color="#6A1B9A"></app-line-chart>
+      </div>
+    </div>
+
+    <div class="ss-card chart-card slide-in-up">
+      <div class="chart-card-header">
+        <div>
+          <h3>Progress Distribution</h3>
+          <p>Across all active learners</p>
+        </div>
+      </div>
+      <div class="chart-body">
+        <app-donut-chart
+          [data]="data().progressDistribution"
+          [centerValue]="data().progressDistribution[0].value + '%'"
+          centerLabel="Completed"
+        ></app-donut-chart>
+      </div>
+    </div>
+  </div>
+
+  <div class="charts-grid">
+    <div class="ss-card chart-card slide-in-up">
+      <div class="chart-card-header">
+        <div>
+          <h3>Monthly Enrollments (K)</h3>
+          <p>New enrollments per month across the org</p>
+        </div>
+        <span class="ss-badge ss-badge--purple">12.4K this month</span>
+      </div>
+      <div class="chart-body">
+        <app-bar-chart [data]="data().monthlyEnrollments" color="#6A1B9A"></app-bar-chart>
+      </div>
+    </div>
+
+    <div class="ss-card chart-card slide-in-up">
+      <div class="chart-card-header">
+        <div>
+          <h3>Course Categories</h3>
+          <p>Share of enrollments by category</p>
+        </div>
+      </div>
+      <div class="chart-body">
+        <app-donut-chart [data]="data().courseCategories" centerValue="847" centerLabel="Courses"></app-donut-chart>
+      </div>
+    </div>
+  </div>
+
+  <div class="ss-card activity-card slide-in-up">
+    <div class="chart-card-header">
+      <div>
+        <h3>Recent Activities</h3>
+        <p>Live feed of learner activity across the platform</p>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item" *ngFor="let a of data().recentActivities">
+        <div class="timeline-icon">
+          <mat-icon>{{ a.icon }}</mat-icon>
+        </div>
+        <div class="timeline-body">
+          <p><strong>{{ a.employeeName }}</strong> {{ a.action }} <strong>{{ a.target }}</strong></p>
+          <span class="timeline-time">{{ a.time }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,32 @@
+{
+  "completedCourses": 14,
+  "pendingCourses": 6,
+  "averageScore": 92,
+  "currentStreak": 12,
+  "certificatesEarned": 9,
+  "weeklyActivity": [
+    { "day": "Mon", "hours": 1.5 },
+    { "day": "Tue", "hours": 2.2 },
+    { "day": "Wed", "hours": 0.8 },
+    { "day": "Thu", "hours": 3.1 },
+    { "day": "Fri", "hours": 2.6 },
+    { "day": "Sat", "hours": 1.0 },
+    { "day": "Sun", "hours": 0.4 }
+  ],
+  "upcomingDeadlines": [
+    { "course": "Angular 20 for Enterprise Applications", "date": "2026-08-11", "daysLeft": 20 },
+    { "course": "Docker & Kubernetes for Developers", "date": "2026-08-05", "daysLeft": 14 },
+    { "course": "AWS Cloud Practitioner Essentials", "date": "2026-09-01", "daysLeft": 41 }
+  ],
+  "timeline": [
+    { "title": "Completed 'PostgreSQL & Database Design'", "description": "Scored 92% on final assessment", "date": "2026-07-18", "icon": "task_alt" },
+    { "title": "Started 'Angular 20 for Enterprise Applications'", "description": "Module 1: Standalone Components & Signals", "date": "2026-07-10", "icon": "play_circle" },
+    { "title": "Earned certificate: Spring Boot 4 Microservices", "description": "Certificate ID CERT-88421", "date": "2026-06-29", "icon": "military_tech" },
+    { "title": "Reached 12-day learning streak", "description": "Keep it up!", "date": "2026-07-20", "icon": "local_fire_department" }
+  ],
+  "certificates": [
+    { "id": "CERT-88421", "courseName": "Spring Boot 4 Microservices Architecture", "issuedDate": "2026-06-29", "score": 92 },
+    { "id": "CERT-77310", "courseName": "PostgreSQL & Database Design", "issuedDate": "2026-01-30", "score": 88 },
+    { "id": "CERT-65502", "courseName": "Docker & Kubernetes for Developers", "issuedDate": "2026-02-01", "score": 95 }
+  ]
+}

@@ -1,0 +1,8 @@
+[
+  { "id": "cm-1", "courseName": "PostgreSQL & Database Design", "employeeName": "John Smith", "department": "Engineering", "completedDate": "2026-07-18", "score": 92, "certificateId": "CERT-77310", "thumbnail": "https://picsum.photos/seed/postgres106/400/240" },
+  { "id": "cm-2", "courseName": "Spring Boot 4 Microservices Architecture", "employeeName": "Priya Nair", "department": "Engineering", "completedDate": "2026-06-29", "score": 95, "certificateId": "CERT-88421", "thumbnail": "https://picsum.photos/seed/spring102/400/240" },
+  { "id": "cm-3", "courseName": "Docker & Kubernetes for Developers", "employeeName": "Vikram Singh", "department": "Engineering", "completedDate": "2026-02-01", "score": 89, "certificateId": "CERT-65502", "thumbnail": "https://picsum.photos/seed/docker105/400/240" },
+  { "id": "cm-4", "courseName": "AWS Cloud Practitioner Essentials", "employeeName": "Divya Rao", "department": "HR", "completedDate": "2026-05-12", "score": 84, "certificateId": "CERT-51290", "thumbnail": "https://picsum.photos/seed/aws104/400/240" },
+  { "id": "cm-5", "courseName": "DevOps & CI/CD Foundations", "employeeName": "Alex Wong", "department": "Cloud Ops", "completedDate": "2026-04-30", "score": 91, "certificateId": "CERT-44120", "thumbnail": "https://picsum.photos/seed/devops107/400/240" },
+  { "id": "cm-6", "courseName": "Event-Driven Architecture with Kafka", "employeeName": "Jane Doe", "department": "Engineering", "completedDate": "2026-03-15", "score": 97, "certificateId": "CERT-39871", "thumbnail": "https://picsum.photos/seed/kafka108/400/240" }
+]

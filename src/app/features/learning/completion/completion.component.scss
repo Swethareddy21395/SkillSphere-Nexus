@@ -1,0 +1,28 @@
+.page-header { align-items: center; }
+.search-field {
+  display: flex; align-items: center; gap: 8px;
+  background: #F4F5F9; border-radius: 10px; padding: 9px 14px; min-width: 260px;
+  mat-icon { color: var(--text-muted); font-size: 20px; width: 20px; height: 20px; }
+  input { border: none; outline: none; background: transparent; flex: 1; font-size: 13.5px; }
+}
+
+.completion-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+
+.completion-card { display: flex; flex-direction: column; overflow: hidden; }
+.completion-thumb { width: 100%; height: 140px; object-fit: cover; }
+.completion-body { padding: 16px 18px 10px; flex: 1; }
+.completion-course { font-size: 14.5px; font-weight: 700; margin-bottom: 6px; }
+.completion-employee {
+  display: flex; align-items: center; gap: 5px; font-size: 12.5px; color: var(--text-secondary); margin-bottom: 12px;
+  mat-icon { font-size: 15px; width: 15px; height: 15px; }
+}
+.completion-meta { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.completion-date { display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--text-muted); mat-icon { font-size: 14px; width: 14px; height: 14px; } }
+.certificate-id {
+  display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--accent); font-weight: 600;
+  mat-icon { font-size: 15px; width: 15px; height: 15px; }
+}
+.completion-actions {
+  display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--border-color); margin-top: 10px;
+  button[mat-stroked-button] { flex: 1; font-size: 12.5px; }
+}

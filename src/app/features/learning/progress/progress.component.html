@@ -1,0 +1,104 @@
+<div class="page-container">
+  <div class="page-header">
+    <div>
+      <h1>Learning Progress</h1>
+      <p class="page-subtitle">Personal analytics on completion, scores, and learning streaks</p>
+    </div>
+  </div>
+
+  <div class="progress-top-grid">
+    <div class="ss-card circular-card">
+      <svg viewBox="0 0 120 120" class="circular-progress">
+        <circle cx="60" cy="60" r="54" class="track"></circle>
+        <circle
+          cx="60" cy="60" r="54" class="fill"
+          [style.strokeDasharray]="circumference"
+          [style.strokeDashoffset]="dashOffset(stats().averageScore)"
+        ></circle>
+      </svg>
+      <div class="circular-label">
+        <span class="circular-value">{{ stats().averageScore }}%</span>
+        <span class="circular-sub">Average Score</span>
+      </div>
+    </div>
+
+    <div class="mini-stats">
+      <div class="ss-card mini-stat">
+        <mat-icon>task_alt</mat-icon>
+        <div><p class="mini-value">{{ stats().completedCourses }}</p><span>Completed Courses</span></div>
+      </div>
+      <div class="ss-card mini-stat">
+        <mat-icon>pending_actions</mat-icon>
+        <div><p class="mini-value">{{ stats().pendingCourses }}</p><span>Pending Courses</span></div>
+      </div>
+      <div class="ss-card mini-stat">
+        <mat-icon>local_fire_department</mat-icon>
+        <div><p class="mini-value">{{ stats().currentStreak }} days</p><span>Current Streak</span></div>
+      </div>
+      <div class="ss-card mini-stat">
+        <mat-icon>military_tech</mat-icon>
+        <div><p class="mini-value">{{ stats().certificatesEarned }}</p><span>Certificates Earned</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="charts-grid">
+    <div class="ss-card chart-card">
+      <div class="chart-card-header">
+        <div><h3>Weekly Activity</h3><p>Hours spent learning per day</p></div>
+      </div>
+      <div class="chart-body">
+        <app-bar-chart [data]="weeklyActivityBars()" color="#6A1B9A"></app-bar-chart>
+      </div>
+    </div>
+
+    <div class="ss-card chart-card">
+      <div class="chart-card-header">
+        <div><h3>Upcoming Deadlines</h3><p>Stay on track with due dates</p></div>
+      </div>
+      <div class="deadline-list">
+        <div class="deadline-item" *ngFor="let d of stats().upcomingDeadlines">
+          <div class="deadline-days" [class.urgent]="d.daysLeft <= 14">{{ d.daysLeft }}d</div>
+          <div>
+            <p class="deadline-course">{{ d.course }}</p>
+            <span class="deadline-date">Due {{ d.date }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="charts-grid">
+    <div class="ss-card chart-card">
+      <div class="chart-card-header">
+        <div><h3>Activity Timeline</h3><p>Your recent learning milestones</p></div>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item" *ngFor="let t of stats().timeline">
+          <div class="timeline-icon"><mat-icon>{{ t.icon }}</mat-icon></div>
+          <div>
+            <p class="timeline-title">{{ t.title }}</p>
+            <span class="timeline-desc">{{ t.description }}</span>
+            <span class="timeline-date">{{ t.date }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ss-card chart-card">
+      <div class="chart-card-header">
+        <div><h3>Certificates Earned</h3><p>Your verified achievements</p></div>
+      </div>
+      <div class="cert-list">
+        <div class="cert-item" *ngFor="let c of stats().certificates">
+          <mat-icon>workspace_premium</mat-icon>
+          <div class="cert-info">
+            <p class="cert-name">{{ c.courseName }}</p>
+            <span class="cert-meta">{{ c.id }} · Issued {{ c.issuedDate }} · {{ c.score }}%</span>
+          </div>
+          <button mat-icon-button matTooltip="Download"><mat-icon>download</mat-icon></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

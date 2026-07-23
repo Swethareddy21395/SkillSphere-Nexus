@@ -1,0 +1,50 @@
+<header class="navbar">
+  <div class="navbar-left">
+    <button class="icon-btn show-mobile" (click)="layout.toggleMobileSidebar()" aria-label="Open menu">
+      <mat-icon>menu</mat-icon>
+    </button>
+  </div>
+
+  <div class="navbar-search hide-mobile" aria-label="Quick search">
+    <mat-icon>search</mat-icon>
+    <input type="text" placeholder="Search courses..." aria-label="Search" />
+  </div>
+
+  <div class="navbar-right">
+    <button class="icon-btn" aria-label="Notifications" [matMenuTriggerFor]="notifMenu">
+      <mat-icon>notifications</mat-icon>
+    </button>
+    <button class="icon-btn hide-mobile" aria-label="Messages">
+      <mat-icon>chat</mat-icon>
+    </button>
+    <button class="icon-btn hide-mobile" (click)="layout.toggleDarkMode()" aria-label="Toggle theme">
+      <mat-icon>{{ layout.darkMode() ? 'light_mode' : 'dark_mode' }}</mat-icon>
+    </button>
+
+    <button class="profile-btn" [matMenuTriggerFor]="profileMenu" aria-label="Profile menu">
+      <img src="https://ui-avatars.com/api/?name=HR+Manager&background=6A1B9A&color=fff" alt="Profile avatar" />
+      <mat-icon class="hide-mobile">expand_more</mat-icon>
+    </button>
+  </div>
+</header>
+
+<mat-menu #notifMenu="matMenu">
+  <button mat-menu-item>
+    <mat-icon>warning</mat-icon>
+    <span>247 certifications expiring soon</span>
+  </button>
+  <button mat-menu-item>
+    <mat-icon>military_tech</mat-icon>
+    <span>Neha Gupta earned a new certificate</span>
+  </button>
+  <button mat-menu-item>
+    <mat-icon>event_upcoming</mat-icon>
+    <span>3 course deadlines this week</span>
+  </button>
+</mat-menu>
+
+<mat-menu #profileMenu="matMenu">
+  <button mat-menu-item><mat-icon>account_circle</mat-icon><span>My Profile</span></button>
+  <button mat-menu-item><mat-icon>settings</mat-icon><span>Settings</span></button>
+  <button mat-menu-item (click)="logout()"><mat-icon>logout</mat-icon><span>Logout</span></button>
+</mat-menu>
